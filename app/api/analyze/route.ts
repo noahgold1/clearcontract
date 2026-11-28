@@ -187,7 +187,9 @@ export async function POST(req: NextRequest) {
           flag: c.flag ? String(c.flag).slice(0, 500) : null,
         }));
     } catch {
-      console.error("[analyze] JSON parse failed. Raw:", rawText.slice(0, 500));
+      // Log only the size: the raw reply restates the contract, and the
+      // privacy policy promises contract text never lands in logs.
+      console.error("[analyze] JSON parse failed. Reply length:", rawText.length);
       return NextResponse.json(
         { error: "The AI returned an unexpected format. Please try again." },
         { status: 502 }

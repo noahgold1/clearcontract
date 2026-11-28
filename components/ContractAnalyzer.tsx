@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { ContractCrawler } from "./ContractCrawler";
+import { CameraCapture } from "./CameraCapture";
 import { ClauseCard } from "./ClauseCard";
 import { DownloadPDF } from "./DownloadPDF";
 import { AUDIENCE_MODES, type AudienceMode, type ClauseResult } from "@/lib/prompts";
@@ -81,13 +82,27 @@ export function ContractAnalyzer() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+  const [camOpen, setCamOpen] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
 
-  function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0] ?? null;
+  function usePhoto(f: File | null) {
     setPhoto(f);
     if (photoPreview) URL.revokeObjectURL(photoPreview);
     setPhotoPreview(f ? URL.createObjectURL(f) : null);
+  }
+
+  function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
+    usePhoto(e.target.files?.[0] ?? null);
+    e.target.value = ""; // so picking the same file again still fires
+  }
+
+  // Phones honor <input capture> and open their own camera app, which takes
+  // sharper photos than a browser stream. Computers ignore it and show a
+  // file picker, so they get the in-page camera instead.
+  function takePhoto() {
+    if (window.matchMedia("(pointer: coarse)").matches) cameraInputRef.current?.click();
+    else setCamOpen(true);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -281,50 +296,37 @@ export function ContractAnalyzer() {
           )}
 
           {inputMethod === "photo" && (
-            <div
-              role="button"
-              tabIndex={0}
-              onClick={() => photoInputRef.current?.click()}
-              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), photoInputRef.current?.click())}
-              className="cc-drop"
-            >
-              <input
-                ref={photoInputRef}
-                type="file"
-                accept="image/*"
-                // Opens the rear camera on phones; desktops show a file picker.
-                capture="environment"
-                hidden
-                onChange={handlePhotoChange}
-              />
+            <div className="cc-drop cc-photo">
+              <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" hidden onChange={handlePhotoChange} />
+              <input ref={photoInputRef} type="file" accept="image/*" hidden onChange={handlePhotoChange} />
               {photo && photoPreview ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={photoPreview} alt="The contract photo you chose" className="cc-drop-img" />
-                  <p className="cc-drop-s">
-                    {photo.name}{" "}
-                    <button
-                      type="button"
-                      className="cc-drop-x"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setPhoto(null);
-                        if (photoPreview) URL.revokeObjectURL(photoPreview);
-                        setPhotoPreview(null);
-                        if (photoInputRef.current) photoInputRef.current.value = "";
-                      }}
-                    >
-                      Remove
-                    </button>
-                  </p>
+                  <div className="cc-photo-btns">
+                    <button type="button" className="cc-photo-btn" onClick={takePhoto}>Retake</button>
+                    <button type="button" className="cc-photo-btn cc-photo-quiet" onClick={() => usePhoto(null)}>Remove</button>
+                  </div>
                 </>
               ) : (
                 <>
-                  <p className="cc-drop-t">Take or choose a photo</p>
+                  <p className="cc-drop-t">Photograph the contract</p>
                   <p className="cc-drop-s">Keep the whole page in frame and the text sharp</p>
+                  <div className="cc-photo-btns">
+                    <button type="button" className="cc-photo-btn" onClick={takePhoto}>Take a photo</button>
+                    <button type="button" className="cc-photo-btn cc-photo-quiet" onClick={() => photoInputRef.current?.click()}>
+                      Choose from files
+                    </button>
+                  </div>
                 </>
               )}
             </div>
+          )}
+          {camOpen && (
+            <CameraCapture
+              onCapture={(f) => { usePhoto(f); setCamOpen(false); }}
+              onClose={() => setCamOpen(false)}
+            />
           )}
         </div>
 

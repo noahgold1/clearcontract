@@ -17,7 +17,7 @@ export default function PrivacyPage() {
           <h1 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight mb-3">
             Privacy Policy
           </h1>
-          <p className="text-zinc-500 text-sm mb-12">Last updated: May 24, 2026</p>
+          <p className="text-zinc-500 text-sm mb-12">Last updated: November 28, 2026</p>
 
           <div className="space-y-10 text-zinc-300 leading-relaxed">
             <section className="space-y-3">
@@ -31,23 +31,25 @@ export default function PrivacyPage() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-white">2. Data we collect</h2>
-              <p className="text-zinc-400">We collect only what we need to operate:</p>
+              <p className="text-zinc-400">We collect only what we need to run the service:</p>
               <ul className="list-disc pl-6 space-y-2 text-zinc-400">
                 <li>
-                  <strong className="text-zinc-300">Account email</strong>, managed
-                  through Clerk, our authentication provider.
+                  <strong className="text-zinc-300">Contracts you submit</strong>: pasted
+                  text, PDFs, and photos, used only to produce your analysis.
                 </li>
                 <li>
-                  <strong className="text-zinc-300">Payment information</strong>:
-                  handled entirely by Stripe. We never see or store your card details.
+                  <strong className="text-zinc-300">Account email</strong>, only if you
+                  choose to sign in. Accounts are managed by Clerk, our authentication
+                  provider. You can use ClearContract without an account.
                 </li>
                 <li>
-                  <strong className="text-zinc-300">Contract text and files</strong>:
-                  the documents you submit for analysis.
+                  <strong className="text-zinc-300">Usage counts</strong>: for signed-in
+                  users, the number of analyses run each month.
                 </li>
                 <li>
-                  <strong className="text-zinc-300">Usage metadata</strong>, counts of
-                  analyses per month for plan enforcement, plus basic server logs.
+                  <strong className="text-zinc-300">Basic server logs</strong>: request
+                  times, status codes, and error messages. These do not include your
+                  contract text.
                 </li>
               </ul>
             </section>
@@ -55,10 +57,10 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-white">3. How we use it</h2>
               <p className="text-zinc-400">
-                Your email lets you sign in and receive billing notices. Your contract
-                text is sent to the Anthropic Claude API for analysis and returned to
-                you. We use Stripe to process payments. We do not use your contracts to
-                train models.
+                Your contract is sent to Anthropic&apos;s Claude API, which reads it and
+                returns the analysis to you. Text from PDFs is extracted on our server
+                first; photos are sent as images. Your email is used only to sign you in.
+                We do not use your contracts to train AI models.
               </p>
             </section>
 
@@ -66,19 +68,18 @@ export default function PrivacyPage() {
               <h2 className="text-xl font-semibold text-white">4. Retention</h2>
               <ul className="list-disc pl-6 space-y-2 text-zinc-400">
                 <li>
-                  <strong className="text-zinc-300">Free and Pro</strong>: contract text
-                  is processed in-memory during the request and is not retained beyond
-                  the analysis itself. A record of your analysis result may be kept up
-                  to 90 days for your history view.
+                  <strong className="text-zinc-300">Contracts</strong>: processed during
+                  the request and not saved by ClearContract. The analysis lives in your
+                  browser tab until you close it or download it as a PDF.
                 </li>
                 <li>
-                  <strong className="text-zinc-300">Business</strong>: optional
-                  team-shared cloud storage is available when explicitly enabled by an
-                  admin.
+                  <strong className="text-zinc-300">Accounts</strong>: your email and
+                  usage counts are kept while your account exists. Email us and we will
+                  delete them.
                 </li>
                 <li>
-                  Account and billing records are retained while your account is active
-                  and for the period required for tax and accounting compliance.
+                  <strong className="text-zinc-300">Server logs</strong>: kept by our
+                  hosting provider for a short period, then deleted automatically.
                 </li>
               </ul>
             </section>
@@ -94,9 +95,9 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-white">6. Subprocessors</h2>
               <p className="text-zinc-400">
-                We rely on these third-party services: Clerk (authentication), Stripe
-                (payments), Anthropic (AI analysis), and Vercel (hosting). Each has its
-                own privacy policy and security commitments.
+                We rely on these third-party services: Anthropic (AI analysis), Clerk
+                (sign-in), Vercel (hosting), and a managed database provider (account
+                records only). Each has its own privacy policy and security commitments.
               </p>
             </section>
 

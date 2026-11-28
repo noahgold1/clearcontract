@@ -17,7 +17,7 @@ export default function TermsPage() {
           <h1 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight mb-3">
             Terms of Service
           </h1>
-          <p className="text-zinc-500 text-sm mb-12">Last updated: May 24, 2026</p>
+          <p className="text-zinc-500 text-sm mb-12">Last updated: November 28, 2026</p>
 
           <div className="space-y-10 text-zinc-300 leading-relaxed">
             <section className="space-y-3">
@@ -41,7 +41,8 @@ export default function TermsPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-white">3. Your account</h2>
               <p className="text-zinc-400">
-                You are responsible for maintaining the confidentiality of your account
+                You can use ClearContract without an account. If you create one, you are
+                responsible for maintaining the confidentiality of your
                 credentials and for any activity under your account. You must be at
                 least 18 years old and able to enter binding contracts in your
                 jurisdiction.
@@ -49,20 +50,11 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-white">4. Payment and refunds</h2>
+              <h2 className="text-xl font-semibold text-white">4. Price</h2>
               <p className="text-zinc-400">
-                Paid plans are billed monthly through Stripe. Subscriptions renew
-                automatically until canceled. You may cancel at any time through the
-                billing portal and will retain access through the end of the paid
-                period. We offer a 14-day money-back guarantee on first-time paid
-                subscriptions, email{" "}
-                <a
-                  href="mailto:support@clrct.com"
-                  className="text-zinc-200 hover:text-white"
-                >
-                  support@clrct.com
-                </a>{" "}
-                within 14 days of your first charge to request a refund.
+                ClearContract is free to use. If paid features are ever added, they will
+                be announced on this page first, and nothing will be charged without
+                your agreement.
               </p>
             </section>
 
@@ -110,9 +102,8 @@ export default function TermsPage() {
               <h2 className="text-xl font-semibold text-white">8. Limitation of liability</h2>
               <p className="text-zinc-400">
                 To the maximum extent permitted by law, our total liability arising out
-                of or relating to the service is limited to the greater of (a) the
-                amount you paid us in the twelve months preceding the claim, or (b) one
-                hundred U.S. dollars (USD $100). We are not liable for indirect,
+                of or relating to the service is limited to one hundred U.S. dollars
+                (USD $100). We are not liable for indirect,
                 incidental, consequential, or punitive damages.
               </p>
             </section>
@@ -131,9 +122,10 @@ export default function TermsPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-white">10. Governing law</h2>
               <p className="text-zinc-400">
-                These terms are governed by the laws of the State of Delaware, USA,
+                These terms are governed by the laws of the State of California, USA,
                 without regard to conflict-of-laws principles. Any dispute will be
-                resolved in the state or federal courts located in Delaware.
+                resolved in the state or federal courts located in Los Angeles County,
+                California.
               </p>
             </section>
 
